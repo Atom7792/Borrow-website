@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Art Sharing Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script defer src="script.js?v=5"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-panel">
+        <div class="auth-status">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h2 id="authTitle">Sign in to borrow</h2>
+          </div>
+          <button type="button" class="button button-secondary hidden" id="logoutButton">Log out</button>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label>
+            <span>Username</span>
+            <input name="username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit" class="button button-primary">Log in</button>
+            <button type="button" class="button button-secondary" id="registerButton">Create student account</button>
+          </div>
+          <p id="authMessage" class="auth-message"></p>
+        </form>
+      </section>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Media Arts Sharing Hub</p>
+          <h1>Borrow and lend KMUTT stuffs.</h1>
+          <p class="lede">
+            Post items you can lend, find what your class needs, and keep track of who is borrowing what.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="createListingLink" href="#create-listing">Create a listing</a>
+            <a class="button button-secondary" href="#listings">Browse items</a>
+            <button type="button" class="button button-secondary hidden" id="clearAllButton">Clear all items</button>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <div class="metric">
+            <span id="totalListings">0</span>
+            <p>active listings</p>
+          </div>
+          <div class="metric">
+            <span id="borrowedCount">0</span>
+            <p>items already borrowed</p>
+          </div>
+          <div class="metric">
+            <span id="categoryCount">0</span>
+            <p>categories in use</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="toolbar" aria-label="Listing filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Try calculator, charger, notes..." />
+        </label>
+        <label class="search">
+          <span>Category</span>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Sports">Sports</option>
+            <option value="Books">Books</option>
+            <option value="Tools">Tools</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="listings" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Current items</p>
+            <h2>Browse what is available right now.</h2>
+          </div>
+          <p class="subtle">Tap Borrow to reserve an item with a student card photo.</p>
+        </div>
+        <div id="listingGrid" class="grid"></div>
+      </section>
+
+      <section id="create-listing" class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">New listing</p>
+            <h2>Add something the school can borrow.</h2>
+          </div>
+          <p class="subtle">Use this form to post an item, add a photo, note the condition, and say who can borrow it.</p>
+        </div>
+
+        <form id="listingForm" class="form" enctype="multipart/form-data">
+          <label>
+            <span>Item name</span>
+            <input name="title" type="text" placeholder="Graphing calculator" required />
+          </label>
+          <label>
+            <span>Category</span>
+            <select name="category" required>
+              <option>Electronics</option>
+              <option>Stationery</option>
+              <option>Sports</option>
+              <option>Books</option>
+              <option>Tools</option>
+            </select>
+          </label>
+          <label>
+            <span>Borrowed by</span>
+            <select name="borrower" required>
+              <option value="Year 1">Year 1</option>
+              <option value="Year 2">Year 2</option>
+              <option value="Year 3">Year 3</option>
+              <option value="Year 4">Year 4</option>
+              <option value="Staff">Staff</option>
+              <option value="anyone">Anyone</option>
+            </select>
+          </label>
+          <label>
+            <span>Condition</span>
+            <input name="condition" type="text" placeholder="Good, needs charger" required />
+          </label>
+          <label>
+            <span>Photo</span>
+            <input name="photo" type="file" accept="image/*" />
+          </label>
+          <label class="full-width">
+            <span>Details</span>
+            <textarea name="details" rows="4" placeholder="Tell people when it is available and any rules." required></textarea>
+          </label>
+          <button class="button button-primary full-width" type="submit">Create listing</button>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="borrowDialog" class="modal">
+      <form id="borrowForm" class="modal-box" enctype="multipart/form-data">
+        <div>
+          <p class="eyebrow">Borrowing session</p>
+          <h2 id="borrowTitle">Borrow item</h2>
+        </div>
+        <label>
+          <span>Student name</span>
+          <input name="studentName" type="text" placeholder="Full name" required />
+        </label>
+        <label>
+          <span>Student ID</span>
+          <input name="studentId" type="text" placeholder="Student ID" required />
+        </label>
+        <label>
+          <span>Year</span>
+          <select name="studentYear" required>
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+            <option value="Year 3">Year 3</option>
+            <option value="Year 4">Year 4</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </label>
+        <label>
+          <span>Return date & time</span>
+          <input name="dueDate" type="datetime-local" required />
+        </label>
+        <label>
+          <span>Student card photo</span>
+          <input name="studentCard" type="file" accept="image/*" required />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="button button-secondary" id="cancelBorrow">Cancel</button>
+          <button type="submit" class="button button-primary">Confirm borrow</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="detailDialog" class="modal">
+      <div class="modal-box">
+        <div>
+          <p class="eyebrow">Borrowing detail</p>
+          <h2 id="detailTitle">Item detail</h2>
+        </div>
+        <div id="detailContent" class="detail-content"></div>
+        <div class="modal-actions">
+          <button type="button" class="button button-primary" id="closeDetail">Close</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

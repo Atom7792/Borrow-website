@@ -1,0 +1,8 @@
+server.err.log
+server.out.log
+
+uploads/
+
+data/users.json
+data/listings.json
+data/borrow_log.txt
